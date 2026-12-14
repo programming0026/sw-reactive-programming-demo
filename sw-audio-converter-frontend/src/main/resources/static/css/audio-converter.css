@@ -1,0 +1,439 @@
+/* ==========================================================================
+   Audio Converter - dark theme
+   ========================================================================== */
+
+:root {
+    --bg: #0a0a12;
+    --surface-raised: #202028;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #ececf4;
+    --text-muted: #9a9ab2;
+    --accent-from: #8b5cf6;
+    --accent-to: #22d3ee;
+    --accent-gradient: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+    --on-accent: #0a0a12;
+    --danger: #fca5a5;
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    min-height: 100%;
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    color: var(--text);
+    background:
+        radial-gradient(ellipse 620px 520px at 10% 6%, rgba(100, 70, 190, 0.40), transparent 70%),
+        radial-gradient(ellipse 760px 640px at 100% 92%, rgba(24, 140, 160, 0.42), transparent 70%),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+button {
+    font-family: inherit;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 52px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---------- Header ---------- */
+
+.hero {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.hero-title {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.hero-icon {
+    font-size: 2.1rem;
+    filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.55));
+}
+
+.hero-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-subtitle {
+    max-width: 580px;
+    margin: 14px auto 0;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+/* ---------- Card ---------- */
+
+.card {
+    width: 460px;
+    max-width: 100%;
+    min-height: 556px;
+    padding: 32px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(28, 28, 36, 0.96), rgba(24, 28, 34, 0.96));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.step {
+    margin-bottom: 26px;
+}
+
+.step-title {
+    margin: 0 0 12px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.form-error {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid rgba(248, 113, 113, 0.5);
+    border-radius: 12px;
+    background: rgba(248, 113, 113, 0.1);
+    color: var(--danger);
+    font-size: 0.85rem;
+}
+
+/* ---------- Drop zone ---------- */
+
+.dropzone {
+    height: 166px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 2px dashed rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.dropzone:hover,
+.dropzone:focus-within,
+.dropzone.is-dragging {
+    border-color: var(--accent-from);
+    background: rgba(139, 92, 246, 0.07);
+}
+
+.dropzone-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.dropzone-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.dropzone-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Selected file ---------- */
+
+.file-card {
+    height: 166px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-radius: 18px;
+    border: 2px solid rgba(110, 80, 200, 0.55);
+    background: rgba(40, 32, 66, 0.35);
+}
+
+.file-icon {
+    font-size: 1.9rem;
+    opacity: 0.55;
+    filter: saturate(0.6) hue-rotate(220deg);
+}
+
+.file-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.file-name {
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-size {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.file-remove {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.file-remove:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--text);
+}
+
+/* ---------- Format selector ---------- */
+
+.format-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.format {
+    flex: 0 0 calc((100% - 30px) / 4);
+    height: 42px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--surface-raised);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.format:not(:disabled):not(.is-active):hover {
+    background: #2a2a34;
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+.format.is-active {
+    border-color: transparent;
+    background: var(--accent-gradient);
+    color: var(--on-accent);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+}
+
+.format:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.format.is-active:disabled {
+    opacity: 0.55;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    height: 50px;
+    padding: 0 28px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-primary {
+    background: var(--accent-gradient);
+    color: var(--on-accent);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+}
+
+.btn-primary:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 34px rgba(139, 92, 246, 0.42);
+}
+
+.btn-primary:disabled {
+    opacity: 0.35;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: var(--text-muted);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+}
+
+.btn:focus-visible,
+.format:focus-visible,
+.file-remove:focus-visible {
+    outline: 2px solid var(--accent-to);
+    outline-offset: 2px;
+}
+
+/* ---------- Progress ---------- */
+
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.progress-value {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--accent-to);
+}
+
+.progress-track {
+    height: 8px;
+    margin-bottom: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent-gradient);
+    transition: width 0.4s ease;
+}
+
+/* ---------- Completed / failed ---------- */
+
+.status-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 28px;
+    text-align: center;
+}
+
+.status-icon {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.status-title {
+    margin: 22px 0 8px;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.status-text {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.status-text strong {
+    color: var(--text);
+}
+
+.status-code {
+    margin: -8px 0 18px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+    margin-top: 36px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 520px) {
+    .page {
+        padding: 36px 14px 24px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .card {
+        padding: 24px 20px;
+    }
+
+    .format {
+        flex-basis: calc((100% - 20px) / 3);
+        height: 46px;
+    }
+}

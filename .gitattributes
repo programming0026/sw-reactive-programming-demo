@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+/mvnw text eol=lf
+*.cmd text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tiff binary
+*.jar binary

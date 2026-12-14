@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{app.title}">Audio Converter</title>
+    <link rel="stylesheet" th:href="@{/css/audio-converter.css}">
+</head>
+<body>
+<div class="page">
+    <header class="hero">
+        <h1 class="hero-title">
+            <span class="hero-icon" aria-hidden="true">&#127911;</span>
+            <span class="hero-text" th:text="#{app.title}">Audio Converter</span>
+        </h1>
+        <p class="hero-subtitle" th:text="#{app.subtitle}"></p>
+    </header>
+
+    <main id="app" class="card"
+          th:attr="data-max-size=${maxFileSize},
+                   data-allowed-extensions=${allowedExtensions},
+                   data-msg-invalid-type=#{dropzone.invalidType},
+                   data-msg-invalid-size=#{dropzone.invalidSize},
+                   data-msg-network=#{failed.network}">
+
+        <section data-panel="form">
+            <p class="form-error" role="alert" data-role="form-error" hidden></p>
+
+            <section class="step">
+                <h2 class="step-title" th:text="#{step.file}"></h2>
+
+                <label class="dropzone" data-role="dropzone">
+                    <span class="dropzone-icon" aria-hidden="true">&#11014;&#65039;</span>
+                    <span class="dropzone-title" th:text="#{dropzone.title}"></span>
+                    <span class="dropzone-hint" th:text="#{dropzone.hint}"></span>
+                    <input type="file" class="visually-hidden" data-role="file-input"
+                           th:accept="${acceptedExtensions}">
+                </label>
+
+                <div class="file-card" data-role="file-card" hidden>
+                    <span class="file-icon" aria-hidden="true">&#127925;</span>
+                    <div class="file-info">
+                        <span class="file-name" data-role="file-name"></span>
+                        <span class="file-size" data-role="file-size"></span>
+                    </div>
+                    <button type="button" class="file-remove" data-role="file-remove"
+                            th:title="#{file.remove}" th:aria-label="#{file.remove}">&#10005;</button>
+                </div>
+            </section>
+
+            <section class="step">
+                <h2 class="step-title" th:text="#{step.format}"></h2>
+                <div class="format-selector" role="group" data-role="formats">
+                    <button type="button" class="format" aria-pressed="false"
+                            th:each="format : ${formats}"
+                            th:data-format="${format.extension}"
+                            th:text="${format.label}">MP3</button>
+                </div>
+            </section>
+
+            <button type="button" class="btn btn-primary btn-block" data-role="convert" disabled
+                    th:text="#{action.convert}"></button>
+
+            <section class="progress-section" data-role="progress" hidden>
+                <div class="progress-header">
+                    <span class="progress-label" th:text="#{progress.converting}"></span>
+                    <span class="progress-value" data-role="progress-value">0%</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                     aria-valuenow="0" data-role="progress-track">
+                    <div class="progress-bar" data-role="progress-bar"></div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-block" data-role="cancel"
+                        th:text="#{action.cancel}"></button>
+            </section>
+        </section>
+
+        <section class="status-panel" data-panel="completed" hidden>
+            <span class="status-icon" aria-hidden="true">&#9989;</span>
+            <h2 class="status-title" th:text="#{completed.title}"></h2>
+            <p class="status-text">
+                <strong data-role="result-name"></strong>
+                <span th:text="#{completed.text}"></span>
+            </p>
+            <button type="button" class="btn btn-primary" data-role="restart"
+                    th:text="#{action.convertAnother}"></button>
+        </section>
+
+        <section class="status-panel" data-panel="failed" hidden>
+            <span class="status-icon" aria-hidden="true">&#9888;&#65039;</span>
+            <h2 class="status-title" th:text="#{failed.title}"></h2>
+            <p class="status-text" data-role="error-text"></p>
+            <p class="status-code" data-role="error-code"
+               th:data-label="#{failed.code('{code}')}"></p>
+            <button type="button" class="btn btn-primary" data-role="retry"
+                    th:text="#{action.retry}"></button>
+        </section>
+    </main>
+
+    <footer class="footer" th:text="#{app.footer(${year})}"></footer>
+</div>
+<script type="module" th:src="@{/js/audio-converter.js}"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./sw-audio-converter-backend
+    image: sw-audio-converter-backend
+    container_name: audio-converter-backend
+    ports:
+      - "8888:8888"
+    networks:
+      - audio-net
+    restart: unless-stopped
+
+  frontend:
+    build: ./sw-audio-converter-frontend
+    image: sw-audio-converter-frontend
+    container_name: audio-converter-frontend
+    environment:
+      AUDIO_CONVERTER_BACKEND_BASE_URL: http://backend:8888/api
+    ports:
+      - "8889:8889"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - audio-net
+    restart: unless-stopped
+
+networks:
+  audio-net:
